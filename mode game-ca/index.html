@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fishing Adventure</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div><strong>🎣 FISHING ADVENTURE</strong><small>PIXEL FISHING WORLD</small></div>
+    <nav>🪙 <b id="gold">250</b> ⭐ Cấp <b id="level">1</b></nav>
+</header>
+<main>
+<section>
+    <div class="heading">
+        <div><small>ĐỊA ĐIỂM ĐANG CÂU</small><h1 id="mapName">Hồ Làng</h1></div>
+        <select id="mapSelect" aria-label="Chọn bản đồ"></select>
+    </div>
+    <div class="scene">
+        <img class="player" src="assets/player/stand%20still.webp" alt="Nhân vật người chơi">
+        <svg viewBox="0 0 865 370">
+            <image id="heldRod" x="543" y="201" width="110" height="110" preserveAspectRatio="xMidYMid meet"/>
+            <g id="tackle">
+                <path d="M552 210 L450 320" fill="none" stroke="white" stroke-width="1.5"/>
+                <circle id="bobber" cx="450" cy="322" r="6" fill="#ff645d" stroke="white" stroke-width="2"/>
+            </g>
+        </svg>
+        <div id="message">Nhấn THẢ CÂU để bắt đầu!</div>
+    </div>
+    <div class="actions">
+        <div>
+            <small>TRẠNG THÁI</small>
+            <b id="status">Sẵn sàng câu cá</b>
+            <p id="hint">Thả câu và chờ cá cắn mồi.</p>
+        </div>
+        <button id="cast">🎣 THẢ CÂU</button>
+        <button id="reel" disabled>⬆ KÉO CÂU</button>
+    </div>
+    <div id="fight" class="panel hide">
+        <b id="fishLabel">Máu cá</b>
+        <div class="progress" id="hpBox"><i id="hpBar" style="width:100%"></i></div>
+    </div>
+    <div id="tensionBox" class="panel hide">
+        <b>Độ căng: <span id="tensionText">0%</span></b>
+        <div class="tension"><div id="tensionBar"></div></div>
+        <p>Nhấn để kéo cần</p>
+    </div>
+    <div class="row">
+        <div class="panel">
+            <h3>📜 Nhiệm vụ hôm nay</h3>
+            <p>Bắt 3 con cá bất kỳ.</p>
+            <div class="progress"><i id="mission"></i></div>
+            <small id="missionText">0 / 3 cá</small>
+            <button class="small" id="claim" disabled>Nhận thưởng · 150 vàng</button>
+        </div>
+        <div class="panel">
+            <h3>🎣 Cần câu đang dùng</h3>
+            <img id="rodImg" class="rodImg" alt="">
+            <b id="rodName">Cần Gỗ</b>
+            <p id="rodStats"></p>
+            <small id="xp">0 / 100 EXP</small>
+            <div class="progress"><i id="xpbar"></i></div>
+        </div>
+    </div>
+</section>
+<aside>
+    <section class="panel">
+        <div class="tabs">
+            <button class="tab active" data-tab="collection">🐟 Bộ sưu tập</button>
+            <button class="tab" data-tab="shop">🛒 Cần câu</button>
+            <button class="tab" data-tab="cheat">🛠 Cheat</button>
+        </div>
+        <div id="collection">
+            <div class="summary" id="count"></div>
+            <div id="fishGrid"></div>
+        </div>
+        <div id="shop" class="hide">
+            <p>Mỗi cần câu mở khoá khi đạt cấp của bản đồ tương ứng.</p>
+            <div id="shopList"></div>
+            <hr>
+            <b>🍤 Mồi câu: <span id="bait">5</span></b>
+            <button class="small" id="buyBait">Mua 5 mồi · 50 vàng</button>
+        </div>
+        <div id="cheat" class="hide">
+            <h4>Vàng</h4>
+            <div class="cheatRow">
+                <button class="small" data-gold="1000000">+1 triệu</button>
+                <button class="small" data-gold="1000000000">+1 tỷ</button>
+                <button class="small" data-gold="inf">Vô hạn ∞</button>
+                <button class="small" data-gold="0">Về 0</button>
+            </div>
+            <h4>Cấp độ</h4>
+            <div class="cheatRow">
+                <input id="levelInput" type="number" min="1" max="9999" value="999">
+                <button class="small" id="setLevel">Đặt cấp</button>
+            </div>
+            <h4>Cần câu</h4>
+            <div class="cheatRow">
+                <button class="small" id="maxRod">Cần mạnh nhất</button>
+            </div>
+            <h4>Cá muốn câu</h4>
+            <select id="forceFish"></select>
+            <h4>Tuỳ chọn</h4>
+            <label><input type="checkbox" id="optBite"> Cá cắn câu gần như ngay lập tức</label>
+            <label><input type="checkbox" id="optNoBreak"> Cần không bao giờ đứt</label>
+            <label><input type="checkbox" id="optAutoWin"> Tự thắng khi kéo (bấm 1 lần là bắt được)</label>
+            <label><input type="checkbox" id="optAutoCast"> Tự thả câu lại sau khi bắt</label>
+            <label><input type="checkbox" id="optSkipModal"> Không hiện bảng kết quả</label>
+            <h4>Khác</h4>
+            <div class="cheatRow">
+                <button class="small" id="addMission">Hoàn thành nhiệm vụ</button>
+                <button class="small" id="unlockAll">Mở khoá toàn bộ cá</button>
+            </div>
+        </div>
+    </section>
+    <section class="panel">
+        <h3>📦 Cá vừa bắt <button id="sell">Bán tất cả</button></h3>
+        <div id="log">Chưa bắt được cá nào.</div>
+    </section>
+</aside>
+</main>
+<div id="toast"></div>
+<div id="modal" class="overlay hide">
+    <div class="result">
+        <small>BẠN VỪA BẮT ĐƯỢC</small>
+        <img id="resultImg" alt="">
+        <h2 id="resultName"></h2>
+        <b id="resultRarity"></b>
+        <p id="resultFacts"></p>
+        <button id="continue">TIẾP TỤC</button>
+    </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
