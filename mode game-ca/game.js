@@ -445,7 +445,8 @@ document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
 
 // Rê chuột hoặc chọn một ô cá để mở bảng thông tin ở bên trái kho cá.
 let activeFishDetailIndex = null;
-$("fishGrid").addEventListener("pointerover", e => {
+const collectionLayout = $("collectionLayout");
+collectionLayout.addEventListener("pointerover", e => {
     const card = e.target.closest("[data-fish-index]");
     if (!card || !$("fishGrid").contains(card)) return;
     const index = Number(card.dataset.fishIndex);
@@ -453,19 +454,19 @@ $("fishGrid").addEventListener("pointerover", e => {
     activeFishDetailIndex = index;
     showFishDetail(index);
 });
-$("fishGrid").addEventListener("click", e => {
+collectionLayout.addEventListener("click", e => {
     const card = e.target.closest("[data-fish-index]");
     if (!card || !$("fishGrid").contains(card)) return;
     activeFishDetailIndex = Number(card.dataset.fishIndex);
     showFishDetail(activeFishDetailIndex);
 });
-$("fishGrid").addEventListener("focusin", e => {
+collectionLayout.addEventListener("focusin", e => {
     const card = e.target.closest("[data-fish-index]");
     if (!card || !$("fishGrid").contains(card)) return;
     activeFishDetailIndex = Number(card.dataset.fishIndex);
     showFishDetail(activeFishDetailIndex);
 });
-$("fishGrid").addEventListener("mouseleave", () => {
+collectionLayout.addEventListener("mouseleave", () => {
     activeFishDetailIndex = null;
     hideFishDetail();
 });
