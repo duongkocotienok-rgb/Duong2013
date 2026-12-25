@@ -45,14 +45,33 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
 .tab { flex: 1; background: #1c3346; color: #a9c0d1; padding: 10px 5px; }
 .tab.active { background: #2b536a; color: white; }
-#fishGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-height: 490px; overflow: auto; }
-.fish { background: #1b3042; border: 1px solid #2d4b60; border-radius: 8px; padding: 7px; text-align: center; min-width: 0; }
-.fish img { width: 100%; height: 65px; object-fit: contain; image-rendering: pixelated; }
-.fish b { display: block; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.fish small { font-size: 9px; color: #9eb5c7; }
+#collectionLayout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-items: stretch; }
+#collectionLayout.has-detail { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr); }
+#fishGrid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; max-height: 490px; overflow: auto; min-width: 0; align-content: start; }
+.fish { background: #1b3042; border: 1px solid #2d4b60; border-radius: 7px; padding: 5px 2px; text-align: center; min-width: 0; cursor: pointer; overflow: hidden; }
+.fish:hover, .fish:focus-visible { border-color: #8de8ec; background: #24465a; outline: none; }
+.fish img { display: block; width: 100%; height: 48px; object-fit: contain; image-rendering: pixelated; }
+.fish b { display: block; font-size: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fish small { font-size: 7px; color: #9eb5c7; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .locked img { filter: grayscale(1); opacity: .12; }
 .locked b { color: #71899a; }
 .fish.secret { border-color: #b57cff; box-shadow: 0 0 10px #b57cff88; }
+#collectionLayout.has-detail #fishGrid { gap: 4px; }
+#collectionLayout.has-detail #fishGrid .fish { padding: 4px 1px; }
+#collectionLayout.has-detail #fishGrid .fish img { height: 34px; }
+#collectionLayout.has-detail #fishGrid .fish b,
+#collectionLayout.has-detail #fishGrid .fish small { display: none; }
+.fish-detail { min-width: 0; max-height: 490px; overflow: auto; padding: 10px; border: 1px solid #3d647a; border-radius: 9px; background: linear-gradient(160deg, #203c50, #142638 72%); text-align: center; }
+.detail-top > small, .detail-stat small, .detail-map small { display: block; color: #91b9ca; font-size: 8px; letter-spacing: 1px; }
+.detail-top img { display: block; width: 100%; max-width: 150px; height: 112px; margin: 8px auto 5px; object-fit: contain; image-rendering: pixelated; }
+.detail-top h3 { margin: 5px 0; font-size: 14px; overflow-wrap: anywhere; }
+.detail-rarity { display: inline-block; margin-top: 3px; padding: 4px 7px; border-radius: 20px; background: #2c5268; color: #d9f5f6; font-size: 10px; }
+.detail-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 12px; text-align: left; }
+.detail-stat { min-width: 0; padding: 7px 6px; border-radius: 7px; background: #1b3042; }
+.detail-stat b, .detail-map b { display: block; margin-top: 4px; font-size: 11px; overflow-wrap: anywhere; }
+.detail-map { margin-top: 8px; padding: 8px 6px; border-radius: 7px; background: #1b3042; text-align: left; }
+.detail-note { margin-top: 12px; color: #b6c9d8; font-size: 11px; line-height: 1.5; }
+.detail-question { display: grid; place-items: center; width: 76px; height: 76px; margin: 22px auto 12px; border: 2px dashed #58758a; border-radius: 50%; color: #8ba5b7; font-size: 38px; font-weight: bold; }
 .summary { color: #8ee5e6; font-weight: bold; margin-bottom: 10px; }
 
 /* CỬA HÀNG */
