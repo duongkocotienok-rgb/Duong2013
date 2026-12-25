@@ -138,6 +138,50 @@ function status(a, b) {
     $("message").textContent = a;
 }
 
+function showFishDetail(index) {
+    const f = shownFish()[index];
+    if (!f) return;
+
+    const detail = $("fishDetail");
+    $("collectionLayout").classList.add("has-detail");
+    detail.classList.remove("hide");
+
+    if (!S.seen[f[0]]) {
+        detail.innerHTML = `
+            <div class="detail-top">
+                <small>LOÀI CÁ CHƯA KHÁM PHÁ</small>
+                <div class="detail-question">?</div>
+                <h3>Chưa khám phá</h3>
+            </div>
+            <div class="detail-note">
+                <small>KHU VỰC XUẤT HIỆN</small>
+                <b>${f[7]}</b>
+                <p>Hãy câu cá tại khu vực này để ghi nhận loài cá mới.</p>
+            </div>`;
+        return;
+    }
+
+    detail.innerHTML = `
+        <div class="detail-top">
+            <small>THÔNG TIN LOÀI CÁ</small>
+            <img src="${img(f[1])}" alt="" onerror="this.style.opacity=0">
+            <h3>${f[0]}</h3>
+            <span class="detail-rarity">${rarityNames[f[2]]}</span>
+        </div>
+        <div class="detail-stats">
+            <div class="detail-stat"><small>CÂN NẶNG</small><b>${f[3]}–${f[4]} kg</b></div>
+            <div class="detail-stat"><small>GIÁ BÁN</small><b>${fmt(f[5])} vàng/kg</b></div>
+            <div class="detail-stat"><small>KINH NGHIỆM</small><b>+${fmt(f[6])} EXP</b></div>
+            <div class="detail-stat"><small>ĐỘ HIẾM</small><b>${f[2]}</b></div>
+        </div>
+        <div class="detail-map"><small>BẢN ĐỒ XUẤT HIỆN</small><b>${f[7]}</b></div>`;
+}
+
+function hideFishDetail() {
+    $("collectionLayout").classList.remove("has-detail");
+    $("fishDetail").classList.add("hide");
+}
+
 function render() {
     // Nếu cần đang dùng chưa đủ cấp (ví dụ sau khi đặt lại cấp) thì quay về Cần Gỗ
     if (!rodOpen(rods[S.rod])) S.rod = 0;
@@ -176,14 +220,18 @@ function render() {
     $("mission").style.width = Math.min(100, S.mission / 3 * 100) + "%";
     $("claim").disabled = S.mission < 3 || S.claimed;
 
-    $("fishGrid").innerHTML = shownFish().map(f => {
+    const collectionFish = shownFish();
+    $("fishGrid").innerHTML = collectionFish.map((f, index) => {
         const got = S.seen[f[0]];
-        return `<div class="fish ${got ? "" : "locked"} ${f[2] === "Secret" ? "secret" : ""}">
+        return `<div class="fish ${got ? "" : "locked"} ${f[2] === "Secret" ? "secret" : ""}"
+                    data-fish-index="${index}" tabindex="0" role="button"
+                    aria-label="${got ? f[0] : "Cá chưa khám phá"}">
             <img src="${img(f[1])}" alt="" onerror="this.style.opacity=0">
             <b>${got ? f[0] : "Chưa khám phá"}</b>
             <small>${got ? rarityNames[f[2]] : "???"}</small>
         </div>`;
     }).join("");
+    hideFishDetail();
 
     $("shopList").innerHTML = rods.map((r, i) => {
         const open = rodOpen(r), lv = rodLevel(r);
@@ -393,6 +441,33 @@ $("modal").onclick = e => {
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
     document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === b));
     ["collection", "shop", "cheat"].forEach(id => $(id).classList.toggle("hide", b.dataset.tab !== id));
+});
+
+// Rê chuột hoặc chọn một ô cá để mở bảng thông tin ở bên trái kho cá.
+let activeFishDetailIndex = null;
+$("fishGrid").addEventListener("pointerover", e => {
+    const card = e.target.closest("[data-fish-index]");
+    if (!card || !$("fishGrid").contains(card)) return;
+    const index = Number(card.dataset.fishIndex);
+    if (activeFishDetailIndex === index) return;
+    activeFishDetailIndex = index;
+    showFishDetail(index);
+});
+$("fishGrid").addEventListener("click", e => {
+    const card = e.target.closest("[data-fish-index]");
+    if (!card || !$("fishGrid").contains(card)) return;
+    activeFishDetailIndex = Number(card.dataset.fishIndex);
+    showFishDetail(activeFishDetailIndex);
+});
+$("fishGrid").addEventListener("focusin", e => {
+    const card = e.target.closest("[data-fish-index]");
+    if (!card || !$("fishGrid").contains(card)) return;
+    activeFishDetailIndex = Number(card.dataset.fishIndex);
+    showFishDetail(activeFishDetailIndex);
+});
+$("fishGrid").addEventListener("mouseleave", () => {
+    activeFishDetailIndex = null;
+    hideFishDetail();
 });
 
 $("shopList").onclick = e => {
